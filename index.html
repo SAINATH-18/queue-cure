@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queue Cure | Smart Clinic Queue System</title>
+
+  <!-- Link to our external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================= -->
+  <!-- TOP NAVIGATION BAR            -->
+  <!-- ============================= -->
+  <header class="navbar">
+    <div class="navbar-brand">
+      <span class="logo-dot"></span>
+      <h1>Queue Cure</h1>
+    </div>
+
+    <!-- Tabs to switch between the two main screens of the app -->
+    <div class="navbar-tabs">
+      <button id="tabReceptionist" class="tab-btn active-tab">Receptionist</button>
+      <button id="tabPatient" class="tab-btn">Patient Waiting Room</button>
+    </div>
+
+    <!-- Dark mode toggle switch (optional feature) -->
+    <button id="darkModeToggle" class="icon-btn" title="Toggle dark mode">🌙</button>
+  </header>
+
+  <main class="app-container">
+
+    <!-- ============================================= -->
+    <!-- SCREEN 1: RECEPTIONIST DASHBOARD               -->
+    <!-- ============================================= -->
+    <section id="receptionistScreen" class="screen">
+
+      <div class="grid-layout">
+
+        <!-- Left column: Add patient + settings -->
+        <div class="card">
+          <h2>Add New Patient</h2>
+          <form id="addPatientForm">
+            <label for="patientName">Patient Name</label>
+            <input
+              type="text"
+              id="patientName"
+              placeholder="e.g. Priya Sharma"
+              required
+            />
+
+            <button type="submit" class="btn btn-primary">+ Add Patient &amp; Generate Token</button>
+          </form>
+
+          <hr />
+
+          <h2>Consultation Settings</h2>
+          <label for="avgTime">Average Consultation Time (minutes)</label>
+          <input
+            type="number"
+            id="avgTime"
+            min="1"
+            value="5"
+          />
+          <button id="saveAvgTimeBtn" class="btn btn-secondary">Save Time</button>
+
+          <hr />
+
+          <button id="resetQueueBtn" class="btn btn-danger">⟲ Reset Queue</button>
+        </div>
+
+        <!-- Right column: Current status + controls + full list -->
+        <div class="card">
+          <h2>Now Serving</h2>
+          <div class="now-serving-box">
+            <span class="token-label">Token</span>
+            <span id="receptionistCurrentToken" class="token-number">--</span>
+            <span id="receptionistCurrentName" class="patient-name-display">No patient called yet</span>
+          </div>
+
+          <button id="callNextBtn" class="btn btn-success btn-large">▶ Call Next Token</button>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <span id="waitingCount" class="stat-number">0</span>
+              <span class="stat-text">Waiting</span>
+            </div>
+            <div class="stat-box">
+              <span id="servedCount" class="stat-number">0</span>
+              <span class="stat-text">Served Today</span>
+            </div>
+          </div>
+
+          <h3>Queue List</h3>
+          <ul id="queueList" class="queue-list">
+            <!-- Patient list items are inserted here by JavaScript -->
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SCREEN 2: PATIENT WAITING ROOM                 -->
+    <!-- ============================================= -->
+    <section id="patientScreen" class="screen hidden">
+
+      <div class="patient-display-card">
+        <p class="patient-screen-subtitle">Now Serving</p>
+        <h2 id="patientCurrentToken" class="big-token">--</h2>
+        <p id="patientCurrentName" class="patient-screen-name">Please wait for your token to be called</p>
+
+        <div class="divider"></div>
+
+        <div class="patient-info-grid">
+          <div class="info-box">
+            <span id="patientAheadCount" class="info-number">0</span>
+            <span class="info-text">Patients Ahead of You</span>
+          </div>
+          <div class="info-box">
+            <span id="patientEstWait" class="info-number">0 min</span>
+            <span class="info-text">Estimated Wait Time</span>
+          </div>
+        </div>
+
+        <p class="live-indicator">🟢 Live — updates automatically</p>
+      </div>
+
+      <!-- Full upcoming queue, useful for patients to find their token -->
+      <div class="card upcoming-card">
+        <h3>Upcoming Tokens</h3>
+        <ul id="patientQueueList" class="queue-list">
+          <!-- Filled in by JavaScript -->
+        </ul>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    Built for Queue Cure '26 · Wooble Hackathon
+  </footer>
+
+  <!-- Link to our external JavaScript file (loaded at the end so the DOM is ready) -->
+  <script src="script.js"></script>
+</body>
+</html>

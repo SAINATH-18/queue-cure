@@ -1,0 +1,468 @@
+/* ===================================================================
+   QUEUE CURE — STYLESHEET
+   Design idea: a calm clinic "token board" look.
+   - Sage green = calm waiting room
+   - Coral/orange = "now serving" urgency, like an LED token display
+   - Numbers use a monospace font so they feel like a real token counter
+   =================================================================== */
+
+/* -------------------- CSS VARIABLES (THEME) -------------------- */
+:root {
+  /* Color palette */
+  --color-bg: #F3F6F2;          /* soft sage-white background */
+  --color-surface: #FFFFFF;     /* card background */
+  --color-border: #DCE5DA;      /* subtle borders */
+  --color-text: #1F2A24;        /* main text, deep green-black */
+  --color-text-muted: #5C6B61;  /* secondary text */
+  --color-primary: #2F6F4E;     /* deep clinic green (buttons, brand) */
+  --color-primary-light: #E6F0E8;
+  --color-accent: #E0703A;      /* warm coral — "now serving" token */
+  --color-accent-light: #FCE6DA;
+  --color-danger: #C0432F;
+
+  /* Typography */
+  --font-display: 'Courier New', ui-monospace, monospace; /* token-board numbers */
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout */
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(31, 42, 36, 0.08);
+}
+
+/* Dark mode overrides — applied when <body> has class "dark-mode" */
+body.dark-mode {
+  --color-bg: #14201A;
+  --color-surface: #1C2B23;
+  --color-border: #2C3D33;
+  --color-text: #EAF2EC;
+  --color-text-muted: #9DB3A6;
+  --color-primary: #5FAE82;
+  --color-primary-light: #223B2D;
+  --color-accent: #F08A57;
+  --color-accent-light: #3A2A20;
+  --color-danger: #E07A66;
+}
+
+/* -------------------- RESET / BASE -------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 20px 0;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* -------------------- NAVBAR -------------------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-light);
+}
+
+.navbar-brand h1 {
+  font-size: 1.3rem;
+  color: var(--color-primary);
+}
+
+.navbar-tabs {
+  display: flex;
+  gap: 8px;
+  background-color: var(--color-bg);
+  padding: 4px;
+  border-radius: var(--radius);
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn.active-tab {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.icon-btn {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.08);
+}
+
+/* -------------------- LAYOUT -------------------- */
+.app-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* -------------------- CARDS -------------------- */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  color: var(--color-primary);
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin: 16px 0 10px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+}
+
+/* -------------------- FORM ELEMENTS -------------------- */
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* -------------------- BUTTONS -------------------- */
+.btn {
+  display: inline-block;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+  margin-bottom: 8px;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-secondary {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.btn-success {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+.btn-large {
+  padding: 16px;
+  font-size: 1.05rem;
+  margin: 16px 0 20px;
+}
+
+.btn-danger {
+  background-color: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+}
+
+/* -------------------- NOW SERVING (Receptionist view) -------------------- */
+.now-serving-box {
+  background-color: var(--color-accent-light);
+  border: 1px dashed var(--color-accent);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.token-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.token-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.1;
+}
+
+.patient-name-display {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  margin-top: 4px;
+}
+
+/* -------------------- STATS ROW -------------------- */
+.stats-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.stat-box {
+  flex: 1;
+  text-align: center;
+  background-color: var(--color-bg);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.stat-text {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+/* -------------------- QUEUE LIST -------------------- */
+.queue-list {
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.queue-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.queue-list li:last-child {
+  border-bottom: none;
+}
+
+.queue-token-tag {
+  font-family: var(--font-display);
+  font-weight: 700;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.queue-empty-msg {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* -------------------- PATIENT WAITING ROOM SCREEN -------------------- */
+.patient-display-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 24px;
+  text-align: center;
+  max-width: 480px;
+  margin: 0 auto 20px;
+}
+
+.patient-screen-subtitle {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.big-token {
+  font-family: var(--font-display);
+  font-size: 5.5rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.1;
+  margin: 6px 0;
+}
+
+.patient-screen-name {
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: 24px 0;
+}
+
+.patient-info-grid {
+  display: flex;
+  gap: 16px;
+}
+
+.info-box {
+  flex: 1;
+  background-color: var(--color-bg);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.info-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.info-text {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.live-indicator {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.upcoming-card {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* -------------------- FOOTER -------------------- */
+.app-footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  padding: 18px 0;
+}
+
+/* -------------------- RESPONSIVE: MOBILE -------------------- */
+@media (max-width: 720px) {
+  .grid-layout {
+    grid-template-columns: 1fr; /* stack the two cards on top of each other */
+  }
+
+  .navbar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .big-token {
+    font-size: 4rem;
+  }
+
+  .patient-info-grid {
+    flex-direction: column;
+  }
+}
